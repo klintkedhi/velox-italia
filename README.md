@@ -42,6 +42,11 @@ Come vengono dedotti i dati mancanti:
 | Autovelox | OpenStreetMap, via Overpass API |
 | Mappa | Leaflet + CARTO dark |
 
+## Pubblicazione
+
+Ogni push su `main` compila il sito e lo pubblica su GitHub Pages (`.github/workflows/deploy.yml`):
+https://klintkedhi.github.io/velox-italia/
+
 ## Struttura
 
 ```

@@ -1,0 +1,338 @@
+:root {
+  --bg: #0e1014;
+  --panel: #15181e;
+  --card: #1c2028;
+  --line: #2a2f3a;
+  --text: #eef0f4;
+  --muted: #8b93a3;
+  --accent: #ffb020;      /* giallo segnaletica */
+  --accent-ink: #1a1300;
+  --red: #e0322b;         /* rosso cartello limite */
+  --route: #4da3ff;
+  --radius: 14px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); }
+
+.app {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  height: 100vh;
+}
+
+.panel {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#map { height: 100%; background: #0b0d10; }
+
+/* Brand */
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.brand-sign {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #fff; border: 5px solid var(--red);
+  color: #111; font-weight: 700; display: grid; place-items: center;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Form */
+form { display: flex; flex-direction: column; gap: 12px; }
+.places { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.field { position: relative; }
+.dot { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 10px; height: 10px; border-radius: 50%; }
+.dot-a { background: #fff; }
+.dot-b { background: var(--accent); }
+
+input, select {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 12px;
+  outline: none;
+}
+.field input { padding-left: 32px; padding-right: 44px; }
+input:focus, select:focus { border-color: var(--accent); }
+
+.swap {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  z-index: 2; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer;
+}
+.swap:hover { border-color: var(--accent); }
+
+.suggest {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 1000;
+  list-style: none; margin: 0; padding: 4px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.45);
+}
+.suggest:empty { display: none; }
+.suggest li { padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.suggest li small { display: block; color: var(--muted); font-size: 12px; }
+.suggest li:hover, .suggest li.active { background: var(--line); }
+
+.toggles { display: flex; gap: 8px; }
+.chip { flex: 1; cursor: pointer; }
+.chip input { display: none; }
+.chip span {
+  display: block; text-align: center; padding: 9px; border-radius: 10px;
+  border: 1px solid var(--line); color: var(--muted); font-weight: 500; font-size: 14px;
+  text-decoration: line-through;
+}
+.chip input:checked + span { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+.label { font-size: 13px; color: var(--muted); margin-bottom: -6px; }
+.row { display: flex; gap: 8px; align-items: center; }
+.row select { flex: 1.2; }
+.row input { flex: 1; }
+.unit { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+.prices summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.price-grid label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+
+.primary {
+  font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink);
+  border: 0; border-radius: 10px; padding: 12px;
+}
+.primary:disabled { opacity: .6; cursor: progress; }
+.error { color: #ff7a73; font-size: 13px; margin: 0; }
+
+/* Risultati */
+#results { display: flex; flex-direction: column; gap: 12px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.stat-label { display: block; font-size: 12px; color: var(--muted); }
+.stat-value { display: block; font-size: 22px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat-velox .stat-value { color: var(--red); }
+
+.cost-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; font-variant-numeric: tabular-nums; }
+.cost-row small { color: var(--muted); }
+.cost-row.total { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; font-size: 18px; }
+.cost-row.total strong { color: var(--accent); }
+
+.muted { color: var(--muted); font-size: 13px; margin: 0; }
+.velox-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.velox-list li { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 10px; cursor: pointer; }
+.velox-list li:hover { background: var(--line); }
+.velox-list .info { flex: 1; min-width: 0; }
+.velox-list .info strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.velox-list .info small { color: var(--muted); }
+
+/* Cartello limite di velocità (usato in lista e mappa) */
+.sign {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--red); color: #111;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+.sign.unknown { font-size: 11px; }
+.velox-marker { background: none; border: 0; }
+.velox-marker .sign { width: 30px; height: 30px; border-width: 3px; font-size: 11px; }
+
+/* Traffico */
+.traffic-line {
+  margin: 0; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+  background: var(--card); border: 1px solid var(--line);
+}
+.traffic-line small { display: block; color: var(--muted); font-size: 11px; }
+.traffic-line.ok { border-color: rgba(34, 197, 94, .5); }
+.traffic-line.ok b { color: #4ade80; }
+.traffic-line.warn { border-color: rgba(255, 176, 32, .6); }
+.traffic-line.warn b { color: var(--accent); }
+.traffic-line.bad { border-color: rgba(224, 50, 43, .7); }
+.traffic-line.bad b { color: #ff7a73; }
+
+/* Scheda costo del viaggio */
+.cost-card { display: flex; flex-direction: column; gap: 10px; }
+.cost-head { display: flex; justify-content: space-between; align-items: baseline; }
+.cost-head h2 { margin: 0; }
+.cost-head strong { font-size: 26px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.cost-card .label { margin-bottom: -4px; }
+
+.fuel-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.fuel-seg button {
+  flex: 1 1 auto; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text);
+}
+.fuel-seg button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.fuel-seg button:disabled { opacity: .35; cursor: not-allowed; }
+
+.cost-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field-box { display: flex; flex-direction: column; gap: 4px; }
+.field-box > label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.input-unit { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.input-unit:focus-within { border-color: var(--accent); }
+.input-unit input { border: 0; background: transparent; min-width: 0; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.input-unit span { padding-right: 10px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+.tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
+.tag.auto { background: rgba(34, 197, 94, .15); color: #4ade80; }
+.tag.manual { background: rgba(255, 176, 32, .15); color: var(--accent); }
+.reset {
+  align-self: flex-start; font: inherit; font-size: 12px; cursor: pointer; padding: 0;
+  background: none; border: 0; color: var(--route); text-decoration: underline;
+}
+.toll-rate { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.toll-rate .input-unit { max-width: 180px; }
+
+/* Marker autovelox: cartello + tipologia */
+.vx { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.vx .sign { width: 34px; height: 34px; border-width: 4px; font-size: 12px; }
+.vx-tag, .vx-chip {
+  font-size: 10px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  padding: 1px 6px; border-radius: 999px; line-height: 1.5; white-space: nowrap;
+  background: #111; color: #fff; border: 1px solid #fff;
+}
+.vx-chip { font-size: 9px; vertical-align: 2px; border: 0; }
+.vx-fixed .vx-tag, .vx-chip.vx-fixed { background: var(--red); }
+.vx-tutor .vx-tag, .vx-chip.vx-tutor { background: #7c3aed; }
+.vx-mobile .vx-tag, .vx-chip.vx-mobile { background: #0369a1; }
+
+/* Scheda autovelox nel popup */
+.vx-pop-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.vx-pop-head .sign { width: 44px; height: 44px; font-size: 15px; border-width: 5px; }
+.vx-pop-head b { display: block; font-size: 14px; }
+.vx-pop-head small { color: var(--muted); }
+.vx-pop dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; margin: 0 0 8px; font-size: 12px; }
+.vx-pop dt { color: var(--muted); }
+.vx-pop dd { margin: 0; }
+.vx-pop dd small { display: block; color: var(--muted); }
+.btn-sv {
+  display: block; text-align: center; margin-top: 8px; padding: 8px; border-radius: 8px;
+  background: var(--accent); color: var(--accent-ink) !important; font-weight: 600; text-decoration: none;
+}
+.btn-sv:hover { filter: brightness(1.08); }
+.sv-link {
+  flex: none; align-self: center; width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center;
+  border: 1px solid var(--line); text-decoration: none; font-size: 16px;
+}
+.sv-link:hover { border-color: var(--accent); }
+
+/* Pulsante traffico sulla mappa */
+.map-toggle {
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  background: var(--card); color: var(--text); border: 1px solid var(--line);
+  border-radius: 10px; padding: 8px 12px; box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+.map-toggle.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* Incidenti */
+.incident-list, .station-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.incident-list li, .station-list li { display: flex; align-items: flex-start; gap: 12px; padding: 8px; border-radius: 10px; cursor: pointer; }
+.incident-list li:hover, .station-list li:hover { background: var(--line); }
+.incident-list .info, .station-list .info { flex: 1; min-width: 0; }
+.incident-list .info strong, .station-list .info strong { display: block; font-size: 14px; }
+.incident-list .info small, .station-list .info small { display: block; color: var(--muted); font-size: 12px; }
+.incident-marker, .station-marker { background: none; border: 0; }
+.incident-icon {
+  flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  font-size: 15px; background: var(--card); border: 2px solid #4ade80; box-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+.incident-icon.warn { border-color: var(--accent); }
+.incident-icon.bad { border-color: var(--red); }
+
+/* Distributori */
+.station-price {
+  flex: none; min-width: 64px; text-align: center; padding: 6px 4px; border-radius: 8px;
+  background: var(--bg); border: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.station-price small { display: block; font-size: 10px; font-weight: 400; color: var(--muted); }
+.station-price.best { border-color: #22c55e; color: #4ade80; }
+.station-pin {
+  display: inline-block; padding: 2px 6px; border-radius: 6px; font-size: 11px; font-weight: 700;
+  background: #0e1014; color: #fff; border: 1.5px solid #64748b; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5); font-variant-numeric: tabular-nums;
+}
+.station-pin::before { content: '⛽ '; }
+.station-pin.best { border-color: #22c55e; color: #4ade80; }
+
+/* Prezzi */
+.check { display: flex; align-items: center; gap: 8px; font-size: 13px; margin-top: 10px; cursor: pointer; }
+.check input { width: auto; }
+.small { font-size: 12px; margin-top: 4px; }
+input:disabled { opacity: .7; }
+
+/* Limite stimato: bordo tratteggiato */
+.sign.est { border-style: dashed; background: #f3f3f3; }
+.sign.sm { width: 22px; height: 22px; border-width: 3px; font-size: 9px; font-style: normal; display: inline-grid; box-shadow: none; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Badge censimento */
+.badge {
+  display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 500; line-height: 1.6;
+  background: var(--line); color: var(--muted);
+}
+.badge.ok { background: rgba(224, 50, 43, .18); color: #ff8a84; }
+.badge.mid { background: rgba(255, 176, 32, .15); color: var(--accent); }
+.badge.type { background: rgba(77, 163, 255, .14); color: #8cc4ff; margin: 0; }
+.velox-list .info .badge { display: table; }
+.popup-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; }
+.popup-list small { color: var(--muted); }
+
+/* Dispositivi per strada */
+.road-group { border-top: 1px solid var(--line); padding: 8px 0; }
+.road-group:first-child { border-top: 0; }
+.road-group summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-size: 13px; color: var(--muted); }
+.road-group summary::-webkit-details-marker { display: none; }
+.road-group summary b { margin-left: auto; color: var(--text); }
+.road-group ul { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.road-group li { font-size: 13px; font-variant-numeric: tabular-nums; }
+.road-group li small { color: var(--muted); }
+.road-shield {
+  flex: none; min-width: 44px; text-align: center; padding: 3px 6px; border-radius: 5px;
+  background: #1d5fbf; color: #fff; font-weight: 700; font-size: 12px; border: 1.5px solid #fff;
+}
+.road-shield.motorway { background: #15803d; }
+
+/* Comuni censiti */
+.census-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.census-list li { padding: 8px; border-radius: 10px; cursor: pointer; }
+.census-list li:hover { background: var(--line); }
+.census-head { display: flex; justify-content: space-between; align-items: baseline; }
+.census-head small { color: var(--muted); font-weight: 400; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+.disclaimer { color: var(--muted); font-size: 11px; line-height: 1.5; margin: 0; }
+
+/* Leaflet in tema scuro */
+.leaflet-container { font-family: inherit; }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--text); }
+.leaflet-control-attribution { background: rgba(14,16,20,.8) !important; color: var(--muted) !important; }
+.leaflet-control-attribution a { color: var(--muted) !important; }
+
+/* Mobile: mappa sopra, pannello sotto */
+@media (max-width: 800px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 42vh auto; height: auto; }
+  #map { grid-row: 1; height: 42vh; position: sticky; top: 0; z-index: 0; }
+  .panel { grid-row: 2; border-right: 0; padding: 16px; overflow: visible; }
+}
+
+.warn-text { color: var(--accent); }

@@ -1,0 +1,380 @@
+{
+ "date": "2026-11-30",
+ "source": "MIMIT – Osservaprezzi carburanti (open data), mediana prezzi self (benzina, diesel) e self+servito (GPL, metano)",
+ "national": {
+  "benzina": {
+   "price": 1.919,
+   "n": 20046
+  },
+  "diesel": {
+   "price": 2.185,
+   "n": 20019
+  },
+  "metano": {
+   "price": 2.179,
+   "n": 1552
+  },
+  "gpl": {
+   "price": 0.849,
+   "n": 4634
+  }
+ },
+ "regions": {
+  "Abruzzo": {
+   "benzina": {
+    "price": 1.919,
+    "n": 564
+   },
+   "diesel": {
+    "price": 2.187,
+    "n": 571
+   },
+   "gpl": {
+    "price": 0.859,
+    "n": 135
+   },
+   "metano": {
+    "price": 2.139,
+    "n": 40
+   }
+  },
+  "Basilicata": {
+   "benzina": {
+    "price": 1.925,
+    "n": 210
+   },
+   "diesel": {
+    "price": 2.199,
+    "n": 212
+   },
+   "gpl": {
+    "price": 0.839,
+    "n": 56
+   },
+   "metano": {
+    "price": 2.199,
+    "n": 16
+   }
+  },
+  "Calabria": {
+   "benzina": {
+    "price": 1.92,
+    "n": 673
+   },
+   "diesel": {
+    "price": 2.196,
+    "n": 674
+   },
+   "gpl": {
+    "price": 0.869,
+    "n": 118
+   },
+   "metano": {
+    "price": 2.154,
+    "n": 22
+   }
+  },
+  "Campania": {
+   "benzina": {
+    "price": 1.9,
+    "n": 1617
+   },
+   "diesel": {
+    "price": 2.179,
+    "n": 1622
+   },
+   "gpl": {
+    "price": 0.799,
+    "n": 441
+   },
+   "metano": {
+    "price": 1.999,
+    "n": 138
+   }
+  },
+  "Emilia-Romagna": {
+   "benzina": {
+    "price": 1.906,
+    "n": 1640
+   },
+   "diesel": {
+    "price": 2.18,
+    "n": 1636
+   },
+   "metano": {
+    "price": 2.179,
+    "n": 247
+   },
+   "gpl": {
+    "price": 0.849,
+    "n": 499
+   }
+  },
+  "Friuli-Venezia Giulia": {
+   "benzina": {
+    "price": 1.909,
+    "n": 407
+   },
+   "diesel": {
+    "price": 2.199,
+    "n": 408
+   },
+   "gpl": {
+    "price": 0.849,
+    "n": 85
+   },
+   "metano": {
+    "price": 2.299,
+    "n": 11
+   }
+  },
+  "Lazio": {
+   "benzina": {
+    "price": 1.919,
+    "n": 1815
+   },
+   "diesel": {
+    "price": 2.188,
+    "n": 1810
+   },
+   "metano": {
+    "price": 2.199,
+    "n": 96
+   },
+   "gpl": {
+    "price": 0.839,
+    "n": 446
+   }
+  },
+  "Liguria": {
+   "benzina": {
+    "price": 1.919,
+    "n": 466
+   },
+   "diesel": {
+    "price": 2.184,
+    "n": 468
+   },
+   "gpl": {
+    "price": 0.899,
+    "n": 39
+   },
+   "metano": {
+    "price": 2.188,
+    "n": 11
+   }
+  },
+  "Lombardia": {
+   "benzina": {
+    "price": 1.914,
+    "n": 2659
+   },
+   "diesel": {
+    "price": 2.185,
+    "n": 2626
+   },
+   "metano": {
+    "price": 2.099,
+    "n": 196
+   },
+   "gpl": {
+    "price": 0.849,
+    "n": 497
+   }
+  },
+  "Marche": {
+   "benzina": {
+    "price": 1.919,
+    "n": 672
+   },
+   "diesel": {
+    "price": 2.18,
+    "n": 672
+   },
+   "gpl": {
+    "price": 0.879,
+    "n": 205
+   },
+   "metano": {
+    "price": 2.199,
+    "n": 108
+   }
+  },
+  "Molise": {
+   "benzina": {
+    "price": 1.92,
+    "n": 138
+   },
+   "diesel": {
+    "price": 2.199,
+    "n": 140
+   },
+   "gpl": {
+    "price": 0.859,
+    "n": 34
+   },
+   "metano": {
+    "price": 1.999,
+    "n": 7
+   }
+  },
+  "Piemonte": {
+   "benzina": {
+    "price": 1.909,
+    "n": 1591
+   },
+   "diesel": {
+    "price": 2.18,
+    "n": 1599
+   },
+   "gpl": {
+    "price": 0.839,
+    "n": 373
+   },
+   "metano": {
+    "price": 2.032,
+    "n": 87
+   }
+  },
+  "Puglia": {
+   "benzina": {
+    "price": 1.919,
+    "n": 1359
+   },
+   "diesel": {
+    "price": 2.189,
+    "n": 1374
+   },
+   "gpl": {
+    "price": 0.814,
+    "n": 326
+   },
+   "metano": {
+    "price": 2.179,
+    "n": 111
+   }
+  },
+  "Sardegna": {
+   "benzina": {
+    "price": 1.919,
+    "n": 455
+   },
+   "diesel": {
+    "price": 2.194,
+    "n": 454
+   },
+   "gpl": {
+    "price": 0.899,
+    "n": 63
+   }
+  },
+  "Sicilia": {
+   "benzina": {
+    "price": 1.919,
+    "n": 1595
+   },
+   "diesel": {
+    "price": 2.189,
+    "n": 1599
+   },
+   "gpl": {
+    "price": 0.859,
+    "n": 268
+   },
+   "metano": {
+    "price": 2.229,
+    "n": 48
+   }
+  },
+  "Toscana": {
+   "benzina": {
+    "price": 1.919,
+    "n": 1405
+   },
+   "diesel": {
+    "price": 2.189,
+    "n": 1408
+   },
+   "metano": {
+    "price": 2.249,
+    "n": 163
+   },
+   "gpl": {
+    "price": 0.849,
+    "n": 338
+   }
+  },
+  "Trentino-Alto Adige": {
+   "benzina": {
+    "price": 1.919,
+    "n": 353
+   },
+   "diesel": {
+    "price": 2.199,
+    "n": 351
+   },
+   "metano": {
+    "price": 2.194,
+    "n": 18
+   },
+   "gpl": {
+    "price": 0.889,
+    "n": 49
+   }
+  },
+  "Umbria": {
+   "benzina": {
+    "price": 1.919,
+    "n": 406
+   },
+   "diesel": {
+    "price": 2.18,
+    "n": 404
+   },
+   "metano": {
+    "price": 2.159,
+    "n": 50
+   },
+   "gpl": {
+    "price": 0.859,
+    "n": 91
+   }
+  },
+  "Valle d'Aosta": {
+   "benzina": {
+    "price": 1.919,
+    "n": 69
+   },
+   "diesel": {
+    "price": 2.189,
+    "n": 66
+   },
+   "gpl": {
+    "price": 0.939,
+    "n": 5
+   },
+   "metano": {
+    "price": 2.019,
+    "n": 1
+   }
+  },
+  "Veneto": {
+   "benzina": {
+    "price": 1.899,
+    "n": 1712
+   },
+   "diesel": {
+    "price": 2.179,
+    "n": 1685
+   },
+   "gpl": {
+    "price": 0.859,
+    "n": 525
+   },
+   "metano": {
+    "price": 2.199,
+    "n": 175
+   }
+  }
+ }
+}

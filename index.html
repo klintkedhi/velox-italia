@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velox Italia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel">
+        <header class="brand">
+          <span class="brand-sign">V</span>
+          <div>
+            <h1>Velox Italia</h1>
+            <p>Autovelox, tempi e costi del tuo viaggio</p>
+          </div>
+        </header>
+
+        <form id="route-form" class="card" autocomplete="off">
+          <div class="places">
+            <div class="field">
+              <span class="dot dot-a"></span>
+              <input id="from" placeholder="Partenza" required />
+              <ul class="suggest" id="from-suggest"></ul>
+            </div>
+            <button type="button" id="swap" class="swap" title="Inverti">⇅</button>
+            <div class="field">
+              <span class="dot dot-b"></span>
+              <input id="to" placeholder="Arrivo" required />
+              <ul class="suggest" id="to-suggest"></ul>
+            </div>
+          </div>
+
+          <div class="toggles">
+            <label class="chip"><input type="checkbox" id="opt-highways" checked /><span>Autostrade</span></label>
+            <label class="chip"><input type="checkbox" id="opt-tolls" checked /><span>Pedaggi</span></label>
+          </div>
+
+          <button type="submit" class="primary" id="submit">Calcola percorso</button>
+          <p class="error" id="error" hidden></p>
+        </form>
+
+        <section id="results" hidden>
+          <div class="stats">
+            <div class="stat"><span class="stat-label">Distanza</span><span class="stat-value" id="r-km"></span></div>
+            <div class="stat"><span class="stat-label" id="r-time-label">Durata</span><span class="stat-value" id="r-time"></span></div>
+            <div class="stat"><span class="stat-label" id="r-speed-label">Velocità media</span><span class="stat-value" id="r-speed"></span></div>
+            <div class="stat stat-velox"><span class="stat-label">Autovelox</span><span class="stat-value" id="r-velox-count"></span></div>
+          </div>
+          <p class="traffic-line" id="r-traffic" hidden></p>
+
+          <div class="card cost-card">
+            <div class="cost-head">
+              <h2>Costo del viaggio</h2>
+              <strong id="r-total"></strong>
+            </div>
+
+            <label class="label" for="vehicle">Modello</label>
+            <select id="vehicle"></select>
+
+            <div class="fuel-seg" id="fuel-seg" role="radiogroup" aria-label="Alimentazione"></div>
+
+            <div class="cost-fields">
+              <div class="field-box">
+                <label for="consumption">Consumo <span class="tag" id="cons-tag"></span></label>
+                <div class="input-unit"><input id="consumption" type="number" step="0.1" min="0" inputmode="decimal" /><span id="cons-unit">L/100 km</span></div>
+                <button type="button" class="reset" id="cons-reset" hidden>↺ automatico</button>
+              </div>
+              <div class="field-box">
+                <label for="price">Prezzo <span class="tag" id="price-tag"></span></label>
+                <div class="input-unit"><input id="price" type="number" step="0.001" min="0" inputmode="decimal" /><span id="price-unit">€/L</span></div>
+                <button type="button" class="reset" id="price-reset" hidden>↺ automatico</button>
+              </div>
+            </div>
+            <p class="muted small" id="price-src"></p>
+
+            <div class="cost-row"><span>Carburante <small id="r-fuel-amount"></small></span><strong id="r-fuel"></strong></div>
+            <div class="cost-row"><span>Pedaggi <small id="r-toll-km"></small></span><strong id="r-toll"></strong></div>
+            <details class="prices">
+              <summary>Tariffa pedaggi</summary>
+              <label class="toll-rate">Media al km (classe A)
+                <div class="input-unit"><input id="toll-rate" type="number" step="0.001" min="0" /><span>€/km</span></div>
+              </label>
+            </details>
+          </div>
+
+          <div class="card">
+            <h2>Traffico e incidenti</h2>
+            <p class="muted" id="incidents-status"></p>
+            <ol class="incident-list" id="incidents-list"></ol>
+          </div>
+
+          <div class="card">
+            <h2>Distributori più economici</h2>
+            <p class="muted" id="stations-status"></p>
+            <ol class="station-list" id="stations-list"></ol>
+          </div>
+
+          <div class="card">
+            <h2>Autovelox sul percorso</h2>
+            <div class="legend">
+              <span><i class="sign sm">50</i> limite noto</span>
+              <span><i class="sign sm est">50</i> limite stimato</span>
+            </div>
+            <p class="muted" id="velox-status"></p>
+            <ol class="velox-list" id="velox-list"></ol>
+          </div>
+
+          <div class="card">
+            <h2>Tutor e dispositivi censiti sulle strade</h2>
+            <p class="muted" id="roads-status"></p>
+            <div id="roads-list"></div>
+          </div>
+
+          <div class="card">
+            <h2>Comuni con dispositivi censiti</h2>
+            <p class="muted" id="census-status"></p>
+            <ol class="census-list" id="census-list"></ol>
+          </div>
+
+          <p class="disclaimer">
+            Posizioni autovelox da OpenStreetMap: potrebbero essere incompleti. I dispositivi del censimento MIT sono
+            elencati per ente/comune e molti sono mobili, quindi non hanno una posizione fissa. Un autovelox su strade
+            statali o autostrade può essere gestito da un ente diverso dal comune (es. Polizia Stradale).
+            Pedaggi stimati a tariffa media. Rispetta sempre i limiti indicati dalla segnaletica.
+          </p>
+        </section>
+      </aside>
+
+      <main id="map"></main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
